@@ -1,8 +1,10 @@
 # Azioni del team Support SmartPMS
 
-Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo file prima di** creare una side conversation (L2, Finance, Activations, Smartpricing, Octorate), spostare un ticket al team di un altro prodotto, aprire un'issue Jira, pubblicare una feature request o scrivere a un collega su Slack, segnare un errore di Davide (Pluno), scrivere in Payload o su HubSpot, aggiornare il tempo lavorato del ticket, o gestire uno dei casi Zendesk particolari in fondo. Le regole sempre valide sono in `team-rules.md`.
+Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo file prima di** creare una side conversation (L2, Finance, Activations, Smartpricing, Octorate), spostare un ticket al team di un altro prodotto, aprire un'issue Jira, pubblicare una feature request o scrivere a un collega su Slack, segnare un errore di Davide (Pluno), scrivere in Payload o su HubSpot, aggiornare il tempo lavorato del ticket, o gestire uno dei casi Zendesk particolari in fondo. **Quando** fare ognuna di queste cose lo dicono le guide del team su Docs (indice in `team-rules.md`); qui ci sono solo gruppi, ID, API e script per farle.
 
 ## Escalation L2 = side conversation
+
+Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 
 - Sempre come **side conversation nello stesso ticket Zendesk**, verso il gruppo **Smartpms L2 Support** (`support_group_id: 16756021180700`), **senza assegnatario**. Non Slack, non nota interna.
 - Tool: `ZENDESK_CREATE_SIDE_CONVERSATION` con `to: [{support_group_id: 16756021180700}]` (in Composio si trova solo con `search_strategy: "tool_search"`).
@@ -23,7 +25,7 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 
 ### Temi di altri prodotti su un ticket Smartpms
 
-- Attivazioni e disattivazioni di Smartpricing, Smartconnect e SmartChat non vanno a Smartpricing L1 ma all'**Activations Team** (`team-rules.md`, "Chi se ne occupa").
+- Chi gestisce cosa (ticket intero o side conversation, Activations Team): guida `ticket-smartpms-richieste-altri-prodotti-attivazioni`. Qui sotto gruppi, brand e API.
 
 **Nessuna richiesta Smartpms nel ticket: si sposta il ticket intero.** Niente side conversation e niente risposta al cliente, chiunque sia il requester (l'account lo controlla il team che lo riceve).
 
@@ -45,28 +47,6 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 - Brand del figlio = **Smartpricing** (`13500829701020`), eccezione alla regola "brand del padre". Alla creazione i trigger spostano il figlio su brand Smartpms e gruppo Smartpms L1 (`16743124489628`); se cambi solo il `brand_id` un trigger lo riporta indietro. Funziona solo mandando **`brand_id` 13500829701020 e `group_id` 17896873237916 nella stessa update**.
 - Requester: `data: {requester_id: <cliente>}` (l'organizzazione si allinea da sola). Il figlio è privato: al cliente non arriva nulla finché L1 non risponde in pubblico. Verifica con GET `/api/v2/tickets/{figlio}/audits.json` (la ricerca Zendesk restituisce dati in ritardo). Il padre va in Pending Internal.
 
-### Attivazione HRS per strutture su Octorate
-
-- Non si fa al telefono: side conversation email a **reseller@octorate.com** dal ticket, con ID Octorate della struttura e HRS hotel ID. Poi il ticket va in Pending Internal.
-- Il cliente deve chiedere lui a HRS la connessione al channel manager Octorate: è l'unico punto in cui al cliente si nomina Octorate, oltre all'incidente e al phishing Octorate (`team-rules.md`, "Migrazione da Octorate"), dove Octorate si nomina perché al cliente va la sua comunicazione ufficiale. Per il resto resta vago ("the activation has to be requested through our channel connection, we take care of it"). La mappatura camere/tariffe HRS la fa il Support dopo l'attivazione. Guida Payload: `ota-hrs-octorate-attivazione`.
-
-### Prenotazioni o cancellazioni OTA mai arrivate a Octorate
-
-- Se in Octorate (`read_octorate` → `findReservations` con `refer` = codice OTA) la prenotazione non ha ricevuto la modifica o la cancellazione fatta sul portale (es. cancellata su Expedia a giugno, in Octorate `CONFIRMED` fino a ottobre), il PMS non ha perso nulla: **niente L2**. Si apre una **side conversation email a reseller@octorate.com** dal ticket.
-- Contenuto: alloggio Octorate, hotel ID del portale, ID prenotazione Octorate e codice OTA, data della modifica sul portale, `status`/`cancelledBy`/`cancelledTime` letti in Octorate, orario di arrivo nel PMS (UTC). Chiedi se il portale ha inviato la modifica e cosa ha generato lo stato attuale. `html_body` formattato come per L2.
-- Il ticket va in **Pending Internal**. Al cliente non si nomina Octorate ("il collegamento con Expedia", "il fornitore del collegamento"); gli si dice se la disponibilità è già riallineata e gli si chiede, se serve, chi ha fatto la modifica sul portale.
-
-### Migrazione Airbnb da Octorate a SmartChannel: import delle prenotazioni
-
-- **Dopo ogni migrazione** di annunci Airbnb da Octorate a SmartChannel si importano le prenotazioni future su **ogni connessione migrata** del cliente, comprese quelle delle altre aziende migrate insieme. Senza l'import, modifiche e cancellazioni delle prenotazioni arrivate prima del passaggio non raggiungono il PMS (caso noto nel playbook Payload `octorate-cancellazione-ota-non-recepita-pms`).
-- Vale anche quando un ticket rivela che la migrazione è stata fatta senza import: si importa su tutte le connessioni del cliente, non solo su quella del ticket (#132588).
-- **Come**: su SmartChannel (manage.smartness.com) apri la connessione > Azioni > Importa contenuti > seleziona solo **Prenotazioni**, lascia attivo "Importa solo da camere mappate", intervallo check-in da oggi a fine 2028 > Importa. In Operazioni il task `pull-content` deve risultare SUCCESS. È una scrittura in produzione: chiedi conferma all'agente prima di lanciarla, partendo da una connessione e poi le altre.
-- **Se le prenotazioni segnalate dal cliente non arrivano** anche se l'annuncio è mappato e il `pull-content` è SUCCESS, rifai l'import con "Importa solo da camere mappate" **disattivato**: con il filtro attivo l'import può saltare prenotazioni di annunci mappati, senza filtro arrivano (#133088, voce di troubleshooting nella guida interna Payload `ota-airbnb-smartchannel-attivazione`). Senza filtro entrano anche prenotazioni di annunci non collegati e soggiorni già passati: nella verifica controllali uno per uno e segnala al cliente quelli da confermare.
-- **Verifica** per ogni struttura con `smartpms_list_reservations` (`date_type` `created_at`, data di oggi): prenotazioni nuove = prenotazioni Airbnb mai arrivate al PMS, da confrontare con il cliente; controlla che non ci siano doppioni.
-- **Al cliente** non si presenta come un errore: si dice che dopo il passaggio al nuovo channel manager è stata fatta una risincronizzazione completa delle prenotazioni Airbnb e che sono allineate con il gestionale.
-- **Prenotazione immediata**: prima della migrazione chiedi al cliente se su Airbnb usa la prenotazione immediata o solo la richiesta di prenotazione, e nel wizard scegli quel valore in "Prenotazione immediata dopo la migrazione": viene scritto su tutti gli annunci. Al collegamento Airbnb attiva comunque la prenotazione immediata, quindi un valore sbagliato fa arrivare prenotazioni che il cliente avrebbe rifiutato (#137043). Si corregge da SmartChannel, impostazioni Airbnb dell'annuncio > Preferenze di prenotazione (caso noto nel playbook Payload `airbnb-instant-book-non-disattivabile`).
-- **Annunci Airbnb non mappati** che usano le stesse unità (es. un annuncio "intera struttura"): segnalali al cliente durante la migrazione. Le loro prenotazioni non arrivano al gestionale e non chiudono la disponibilità degli annunci collegati.
-
 ## Bug per gli sviluppatori = Jira CIAOB
 
 - La side conversation serve per passare da L1 a L2. Quando un ticket è già in L2 (es. il figlio di una side conversation) e serve la correzione degli sviluppatori, si apre un **Bug** in Jira, progetto **CIAOB** ("Smartpms", issue type Bug id `10004`), con il connettore Atlassian (sito smartpricing-it.atlassian.net, cloudId `75d58419-ef23-4a75-a2ce-72550efcdca4`). Obbligatorio solo il summary; priorità e label (`backend`, `mychannel`…) facoltative.
@@ -75,6 +55,8 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 - **Task, non Bug**: per una miglioria chiesta dai colleghi interni, o per un difetto notato durante l'analisi che non è quello del ticket del cliente. Stessa struttura in inglese (Context, Request, Expected, Real case, Related) e collegamento "Relates" al bug correlato (`createJiraIssueLink`).
 
 ## Feature request su Slack
+
+Quando aprirla e cosa scrivere: guida `feature-request-slack-da-ticket`.
 
 - Canale **#sall-feature-requests-zendesk**, **una per richiesta**, con il template:
   ```
@@ -103,9 +85,7 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 
 ## Errori del virtual agent nel foglio Pluno
 
-- Quando Davide (Pluno) ha sbagliato su un ticket (regola in `team-rules.md`), aggiungi una riga al foglio **"Pluno Responses to Fix"**, tab "Pluno Fixes". **Non serve la conferma del testo**: scrivi e riporta la riga nel resoconto finale. Chiedi solo se non è chiaro che Davide abbia sbagliato.
-  - È un errore: un'informazione di prodotto sbagliata, una procedura che non funziona, una promessa che il team non può mantenere, un ticket non passato al Support quando doveva.
-  - Non è un errore: una risposta giusta ma incompleta, il testo standard con cui Davide passa il ticket al Support, una richiesta che segue la prassi del team (es. credenziali e OTP Airbnb per un cliente su Octorate). In questi casi niente riga.
+- Quando Davide (Pluno) ha sbagliato su un ticket, aggiungi una riga al foglio **"Pluno Responses to Fix"** (https://docs.google.com/spreadsheets/d/1xAFFNCZ0IbpBQ30gey31BMYrTjW-v1aGS0jqsW7jBxY/edit), tab "Pluno Fixes". Cosa è un errore e cosa no: guida `errore-agente-ai-davide-foglio-pluno`. **Non serve la conferma del testo**: scrivi e riporta la riga nel resoconto finale. Chiedi solo se non è chiaro che Davide abbia sbagliato.
 - Si scrive come il service account `copilot-sheets@smartness-prod.iam.gserviceaccount.com`, impersonato con gcloud (nessuna chiave), con lo script della skill:
   ```bash
   python3 "${CLAUDE_SKILL_DIR}/scripts/pluno-fix.py" --opzioni
@@ -126,7 +106,7 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 
 ## Aggiornamenti Payload
 
-- I fatti di prodotto vanno solo in Payload, mai nel plugin. Decidi tu se aggiornare un documento esistente o crearne uno nuovo (SKILL.md, passo 9).
+- I fatti di prodotto vanno solo in Payload, mai nel plugin. Le regole del team vanno nelle guide di Company Procedures (skill `proporre-regola`). Decidi tu se aggiornare un documento esistente o crearne uno nuovo (SKILL.md, passo 9).
 - **Non sempre resta una bozza.** Dopo ogni scrittura MCP il server ricalcola la certezza del documento: con **8 o più** il documento va **online subito** (sul sito pubblico, se è una guida pubblica); sotto 8 resta in bozza e Alessandro lo rilegge e pubblica. Vale anche per `addFaq` e `addQuestionOpen`.
 - Prima di proporre la scrittura leggi la `confidence` del documento in `searchDocs` / `getDoc`. Se è 8 o più, nella proposta scrivi che **va online subito** e non chiamarla "bozza", anche se l'agente la chiama così. Avvisa **prima** della scrittura, non dopo.
 - La certezza bassa di una singola FAQ o di un caso noto (es. fonte `ticketNotConfirmed`) non impedisce la pubblicazione: conta la certezza del documento. Chiedi conferma prima di ogni scrittura.
@@ -135,6 +115,8 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 - Con una chiave Payload su più prodotti passa sempre `product` nelle create (`createPlaybooks`, `createInternalGuides`): l'id numerico del prodotto, SmartPMS = 1. Senza, il server rifiuta i moduli del documento.
 
 ### Avvisi ad Alessandro
+
+Quando serve un avviso e a chi arriva: guida `avvisare-redazione-docs-ticket-vista-payload-changes`. Qui la procedura per Claude.
 
 - **Ogni avviso ad Alessandro su Payload è un ticket Zendesk** nella vista **"Customer Support⛑️::Smartpms L2 Payload Changes"** (view ID `31287553259676`), separato dal ticket del cliente: non un messaggio Slack, non una nota nel ticket del cliente.
 - **Bozze e domande aperte non richiedono un avviso**: una scrittura rimasta in bozza (certezza sotto 8) o un `addQuestionOpen` non aprono ticket, perché Payload li ripropone ad Alessandro quando modifica il documento.
@@ -166,10 +148,8 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 
 ## HubSpot
 
+- A chi va la segnalazione (Lifecycle Stage, Account Manager, CSM o Sales, SmartPay in copia) e lingua: guida `passare-caso-account-manager-csm-sales-lifecycle-stage`. Contestazioni di fattura: guida `a-chi-passare-caso-csm-account-manager-sales-finance`.
 - Tutto ciò che si scrive su HubSpot (task, note, descrizioni) va **in inglese**, fin dalla prima bozza.
-- Le **contestazioni di fattura** dei clienti si gestiscono con un task all'account manager sulla company HubSpot del cliente, non con una side conversation al Finance.
-- **A chi va la segnalazione** (task HubSpot, ma anche il DM Slack per una diffida): prima guarda il **Lifecycle Stage** della company. All'**account manager** (campo Account Manager) va solo se lo stadio è **Customer** o **Churning**. Con ogni altro stadio (Lead, Opportunity, **Onboarding**, **Onboarding Failed** cioè onboarding chiusi come persi, Partner, Ex-Customer…) va invece al **sales**, il proprietario della company (Company owner), anche se il campo Account Manager è compilato: l'account manager segue il cliente solo dopo un onboarding andato a buon fine. Va al sales anche un Customer con un ticket di onboarding ("Product (OB)") ancora senza data di chiusura. Se non c'è nessuno da assegnare, il caso va a L1. È la stessa regola che Smarty applica ai task che crea da solo (Support Copilot #377/#383). Vale anche per una disdetta o una richiesta di stop agli addebiti arrivata durante o dopo un onboarding fallito (Claudia Marotta, 16/11 e 01/12/2026).
-- **SmartPay**: ogni segnalazione che riguarda SmartPay va anche a **Federico Di Mella**, oltre all'account manager (o al sales): mettilo in copia. Vale anche quando il cliente SmartPay non lo vuole e chiede un altro modo per incassare le carte (es. il POS della sua banca, #135757).
 
 ## Tempo lavorato su Zendesk
 
@@ -197,6 +177,8 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 
 ## Mancanze dei tool
 
+Regola: guida `tool-claude-dato-mancante-errore-ticket-tool-mcp`.
+
 - Quando durante l'indagine un dato non è esposto dai tool dell'MCP Gateway o di Smarty MCP, oppure un tool ha un errore di descrizione o di logica, apri un ticket in L2 per Alessandro Trezza. **Non serve conferma**: riporta il ticket nel resoconto finale.
 - **Prima cerca i doppioni** con `ZENDESK_SEARCH_ZENDESK`, tra i ticket aperti con oggetto che inizia per `[Tool MCP]`. Se la richiesta esiste già non aprirne un'altra.
 - **Un ticket per ogni mancanza**, separato dal ticket del cliente, che segue il suo flusso normale e non cambia stato. Non è una side conversation.
@@ -204,6 +186,8 @@ Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo fi
 - **Testo**: quale tool o dato manca, a cosa serviva, dove l'hai preso nel frattempo e il numero del ticket del cliente, senza dati personali dei clienti.
 
 ## Casi Zendesk particolari
+
+Cosa fare: guida `ticket-zendesk-particolari-pec-helium-chat-agente-ai-dati-carte`. Qui gli ID e le API.
 
 - **Ticket "Conversation with …" ancora assegnati all'agente AI** (assignee `25630294871836`, `support_type: ai_agent`, `group_id` null): non si possono chiudere né riassegnare, né via API (risponde successo ma ignora stato, gruppo e assegnatario) né da UI. Se sono duplicati: Category "Other", Topic "Others:: Duplicate", una nota interna che rimanda al ticket principale, poi lasciali aperti senza altri tentativi.
 - **PEC inoltrate da `helium@pec.it`** ("Per Conto Di", utente Zendesk `16241165317916`): inoltra PEC di clienti diversi ed è legato per errore all'organizzazione di Hotel Solemare, quindi l'organizzazione del ticket non è affidabile. Scarica l'allegato `postacert.eml` dal `content_url` (requests nel workbench Composio): nel corpo ci sono mittente originale, destinatari (A), CC e firma con P.IVA. Leggilo prima di ogni risposta: la ricevuta nel commento elenca solo l'indirizzo a cui helium ha inoltrato, non quelli a cui il cliente ha scritto. Trova il cliente con `smartpms_identify_customer` (P.IVA) e su Zendesk, proponi all'agente il nuovo requester (email non PEC) e la nuova organizzazione, e con il suo ok aggiornali con `data: {requester_id, organization_id}`.

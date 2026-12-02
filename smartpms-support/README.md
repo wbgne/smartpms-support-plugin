@@ -7,10 +7,10 @@ Plugin del team Support SmartPMS per Claude (app desktop, tab Code).
 | Skill | A cosa serve |
 |---|---|
 | `smartpms-support:smartpms-troubleshooting` | Indagine su un ticket o un problema cliente: ticket → cliente → log → dati → codice → doc, con bozza di risposta, escalation L2, feature request e bozza Payload secondo le regole del team. Parte da sola quando descrivi un problema di un cliente o citi un ticket. |
-| `smartpms-support:proporre-regola` | Proporre una regola nuova o una correzione per il team (diventa una pull request) oppure un fatto di prodotto (va in Payload). Parte quando dici "aggiungi questa regola" o "questa regola è sbagliata". |
+| `smartpms-support:proporre-regola` | Proporre una regola nuova o una correzione per il team (diventa una bozza nelle guide di Company Procedures su Docs), un fatto di prodotto (va nei documenti del prodotto su Docs) o un'istruzione per Claude (pull request sul plugin). Parte quando dici "aggiungi questa regola" o "questa regola è sbagliata". |
 | `smartpms-support:team-support-voice` | Voce del team per le risposte ai clienti (Zendesk email, chat, follow-up), in italiano e inglese. La usa `smartpms-troubleshooting` per la bozza di risposta; puoi richiamarla anche da sola per scrivere o riscrivere una risposta. |
 
-Le regole del team (stati, campi CB, escalation, feature request, politiche verso il cliente) sono in `skills/smartpms-troubleshooting/references/team-rules.md`; le procedure per agire (side conversation, Jira, feature request, Payload, HubSpot) in `references/azioni.md`. I fatti di prodotto (comportamenti del PMS, casi noti, bug aperti) sono in Payload: la skill li cerca a ogni ticket.
+Le regole del team (risposte, stati, campi CB, escalation, feature request, politiche verso il cliente) sono guide su Docs, nel prodotto **Company Procedures and Policies** (https://docs.smartness.com/it/company-procedures-and-policies/interno): le leggi anche tu dal sito, e Claude le legge a ogni ticket. Nel plugin restano l'indice di quelle guide e le istruzioni per Claude (ID, API, script): `skills/smartpms-troubleshooting/references/team-rules.md` e `references/azioni.md`. I fatti di prodotto (comportamenti del PMS, casi noti, bug aperti) sono negli altri prodotti di Docs: la skill li cerca a ogni ticket.
 
 ## Setup (una volta sola)
 
@@ -19,7 +19,7 @@ Le regole del team (stati, campi CB, escalation, feature request, politiche vers
    - Composio con l'app **Zendesk** (il tuo utente Zendesk)
    - MCP Gateway (dati live SmartPMS)
    - Smarty MCP (codice e ticket analizzati)
-   - Payload MCP (documentazione)
+   - Payload MCP (documentazione). Il tuo utente Docs deve avere anche il prodotto **Company Procedures and Policies**: se Claude dice che non trova le guide del team, chiedilo al responsabile del supporto.
    - Atlassian (Jira, progetto CIAOB: ricerca bug esistenti e nuovi bug per gli sviluppatori)
    - HubSpot (task e note, solo in inglese), se lo usi
 3. **Modello**: nel selettore del modello dell'app imposta come predefiniti **Opus 5.5** ed effort **Medium**.
@@ -46,4 +46,4 @@ Le regole del team (stati, campi CB, escalation, feature request, politiche vers
 
 ## Proporre modifiche
 
-Regole nuove o correzioni si propongono con una pull request su GitHub. Il modo più semplice è chiederlo a Claude ("aggiungi al plugin questa regola: …"): ti mostra la modifica e apre lui la pull request. In alternativa dal browser: guida in [CONTRIBUTING.md](../CONTRIBUTING.md). Joseph la rivede e, se approvata, arriva a tutti al prossimo riavvio dell'app. In alternativa scrivigli su Slack con la regola, un ticket di esempio e perché vale per tutto il team.
+Chiedilo a Claude ("aggiungi questa regola: …"). Una regola del team diventa una bozza nella guida giusta di Company Procedures: Joseph la rivede e, quando la pubblica, vale per tutti, anche per Claude, senza aggiornare il plugin. Solo le istruzioni per Claude (ID, API, script) passano da una pull request su GitHub: guida in [CONTRIBUTING.md](../CONTRIBUTING.md). In alternativa scrivi a Joseph su Slack con la regola, un ticket di esempio e perché vale per tutto il team.

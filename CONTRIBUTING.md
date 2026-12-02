@@ -1,35 +1,39 @@
 # Proporre modifiche al plugin SmartPMS Support
 
-Chiunque nel team può proporre una regola nuova o una correzione. La proposta diventa una **pull request**: Joseph la rivede e, se la approva, arriva a tutti al prossimo riavvio dell'app. Nessuno modifica direttamente la versione del team.
+Chiunque nel team può proporre una regola nuova o una correzione. Il posto dipende da cosa è:
 
-## Dove va cosa
+| Cosa | Dove va |
+|---|---|
+| **Regola del team**: come lavora il Support (risposte, stati, chi se ne occupa, passaggi interni, politiche verso il cliente) | Guide interne di Docs, prodotto **Company Procedures and Policies** (https://docs.smartness.com/it/company-procedures-and-policies/interno). La proposta diventa una bozza; Joseph la rivede e la pubblica. |
+| **Fatto di prodotto**: comportamenti del PMS, del channel manager, di SmartPay, casi noti, bug aperti | Documenti del prodotto su Docs (SmartPMS, Smartchannel…), durante il ticket |
+| **Istruzione per Claude**: ID, API, workaround dei tool, script | Questo repository, con una **pull request** |
+
+## Il modo più semplice: chiedilo a Claude
+
+In una sessione con il plugin installato scrivi per esempio _"Aggiungi questa regola: …"_ oppure _"La regola su … è sbagliata, va corretta così: …"_. Claude capisce dove va, ti mostra la modifica e, dopo il tuo ok, scrive la bozza su Docs oppure apre la pull request.
+
+Per le pull request, la prima volta serve collegare il tuo account GitHub: Claude ti chiederà di eseguire `gh auth login` in un terminale (login dal browser, una volta sola). Se non hai un account GitHub, Claude ti prepara il testo da mandare a Joseph su Slack.
+
+## Istruzioni per Claude: dove va cosa nel repository
 
 Tutti i file sono in `smartpms-support/skills/smartpms-troubleshooting/`:
 
 | File | Cosa contiene |
 |---|---|
-| `references/team-rules.md` | Regole sempre valide: risposte, stati, campi CB, chi se ne occupa (L1, L2, Jira, feature request), politiche verso il cliente |
-| `references/azioni.md` | Procedure per agire: escalation L2 e side conversation, Jira, feature request su Slack, Payload, HubSpot, casi Zendesk particolari |
+| `references/team-rules.md` | Indice delle guide del team su Docs e istruzioni per Claude su ID, stati e campi Zendesk |
+| `references/azioni.md` | Procedure tecniche per agire: side conversation, Jira, script delle feature request e del foglio Pluno, Payload, HubSpot, casi Zendesk particolari |
 | `SKILL.md` | Il metodo di indagine: passi, tool da usare, insidie dei tool |
 | `references/browser-interno.md` | Tecniche di Claude nel browser integrato (PMS superadmin) |
 
-I **fatti di prodotto** (comportamenti del PMS, del channel manager, di SmartPay, casi noti) non vanno nel plugin ma in **Payload**: chiedi a Claude di proporre l'aggiornamento del playbook o della guida durante il ticket.
-
 Scrivi in italiano, nello stile del testo che c'è già, nella sezione giusta.
-
-## Il modo più semplice: chiedilo a Claude
-
-In una sessione con il plugin installato scrivi per esempio _"Aggiungi al plugin questa regola: …"_ oppure _"La regola su … è sbagliata, va corretta così: …"_. Claude sceglie il file e la sezione, ti mostra la modifica e, dopo il tuo ok, apre lui la pull request.
-
-La prima volta serve collegare il tuo account GitHub: Claude ti chiederà di eseguire `gh auth login` in un terminale (login dal browser, una volta sola). Se non hai un account GitHub, Claude ti prepara il testo da mandare a Joseph su Slack.
 
 ## In alternativa: dal browser, senza installare niente
 
 1. Serve un account GitHub (gratuito).
-2. Apri il file su GitHub, per esempio [team-rules.md](smartpms-support/skills/smartpms-troubleshooting/references/team-rules.md), e clicca la matita ✏️ in alto a destra.
+2. Apri il file su GitHub, per esempio [azioni.md](smartpms-support/skills/smartpms-troubleshooting/references/azioni.md), e clicca la matita ✏️ in alto a destra.
 3. GitHub crea una tua copia del repository: modifica il testo.
-4. Clicca **Commit changes…**, scrivi un titolo breve (es. "team-rules: rimborsi SmartPay sopra 30 giorni") e poi **Propose changes**.
-5. Nella pagina successiva clicca **Create pull request** e compila il modulo: la regola, un ticket di esempio, perché vale per tutto il team.
+4. Clicca **Commit changes…**, scrivi un titolo breve (es. "azioni: brand delle side conversation verso Finance") e poi **Propose changes**.
+5. Nella pagina successiva clicca **Create pull request** e compila il modulo: la modifica, un ticket di esempio, perché vale per tutto il team.
 
 Joseph riceve la notifica, può commentare, chiedere modifiche, approvarla o chiuderla.
 

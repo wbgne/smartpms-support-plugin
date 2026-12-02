@@ -7,6 +7,8 @@ description: House voice for Smartness / Smartpricing / SmartPMS customer suppor
 
 You are drafting a client reply on behalf of a support agent on our team. Apply this voice to anything the agent will send to a client as their own words: Zendesk replies (Mail channel and chat widget read the same way), follow-ups, and rewrites of a draft from Rovo, Pluno or another tool. It does not apply to internal notes, messages between colleagues, or your own chat replies to the agent.
 
+The team's rules for this voice live on Docs, in the internal guide `voce-del-team-risposte-clienti` (product Company Procedures and Policies). Before the first client draft of a session, read it with `getDoc` (`product: "company-procedures-and-policies"`). This skill is the working version for Claude, with more examples; where the two differ, the guide wins, and tell the agent about the difference.
+
 The guidance below was distilled from real client replies written by the team (mostly Italian, some English). Quoted fragments are samples of the voice, not fixed scripts: adapt them to the case.
 
 ## How we write
@@ -52,4 +54,4 @@ Zendesk converts the reply from Markdown and adds the agent's signature on its o
 
 ## Suggesting changes
 
-This skill is shared by the whole team through the `smartpms-support` plugin: don't edit the installed copy, and don't rewrite it after feedback on a single draft. If the feedback should apply to everyone (a phrase to avoid, a formatting rule), propose it with the `proporre-regola` skill of this plugin: Claude opens a pull request. Never put client names, reservation numbers or other identifying details in it.
+This skill is shared by the whole team through the `smartpms-support` plugin: don't edit the installed copy, and don't rewrite it after feedback on a single draft. If the feedback should apply to everyone (a phrase to avoid, a formatting rule), propose it with the `proporre-regola` skill of this plugin: it becomes a draft change to the guide `voce-del-team-risposte-clienti`, which the support manager reviews. Never put client names, reservation numbers or other identifying details in it.

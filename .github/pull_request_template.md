@@ -12,5 +12,5 @@
 
 ## Controlli
 
-- [ ] Ho scritto in italiano, nella sezione giusta (`team-rules.md` = regole sempre valide, `azioni.md` = procedure per agire, `SKILL.md` = metodo di indagine; i fatti di prodotto vanno in Payload, non qui)
+- [ ] È un'istruzione per Claude (ID, API, tool, script), scritta in italiano nel file giusto (`team-rules.md` = indice delle guide e ID Zendesk, `azioni.md` = procedure tecniche, `SKILL.md` = metodo di indagine). Le regole del team vanno nelle guide di Company Procedures su Docs, i fatti di prodotto nei documenti del prodotto: non qui
 - [ ] Nessun token, password o dato personale di clienti/ospiti
