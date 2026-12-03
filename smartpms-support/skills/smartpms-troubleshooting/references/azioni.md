@@ -146,6 +146,16 @@ Quando serve un avviso e a chi arriva: guida `avvisare-redazione-docs-ticket-vis
 - **Stato**: solo Nuovo o Aperto, mai Pending, Pending Internal o On-hold. Se il ticket passa poi a In attesa o In sospeso esce dalla vista: è voluto, non correggerlo.
 - **Verifica**: dopo creazione o aggiornamento rileggi il ticket e controlla brand, gruppo, tag e stato. Se un trigger (es. "CiaoBooking re-alignment") ha cambiato brand o gruppo, correggili con PUT mandando `brand_id` e `group_id` nella stessa update. Riporta il numero del ticket nel resoconto finale.
 
+## Rimborsi nel Typeform RevOps
+
+Quando si rimborsa e chi approva: guida SmartPMS `overbooking-rimborso-penale-tremendous`. Qui come si registra.
+
+- La richiesta si registra **solo dal Typeform** `https://trysmartness.typeform.com/to/yQ7i5r3h`, da Claude in Chrome, una domanda alla volta. Mostra all'agente tutte le risposte e premi Submit solo dopo il suo ok.
+- **Mai scrivere a mano nel foglio dei risultati** (`1jg3lhn-Lvd0bHxuxdKkvjhkxBbNWT58FgBt5_FCXJzw`). Le schede **Below 500** e **Above 500** sono generate da una `QUERY` in A2 sulla scheda `RevOps_OverbookingRefundRequest` (le risposte del form, con un token per riga); solo la colonna Mese (J) la compila RevOps a mano. Una riga scritta sotto i risultati manda la formula in `#REF!` e svuota la scheda (successo il 03/12/2026, ripristinato subito cancellando la riga).
+- **Importo intero**: il campo Amount accetta solo numeri interi e toglie il separatore dei decimali senza avvisare (272.42 diventa 27242). Scrivi l'intero, poi torna indietro con la freccia su e rileggi il valore prima dell'invio. Non ci sono campi per valuta o note: l'importo esatto va a RevOps nel Jira RR o ad Ana su Slack.
+- Campi: Company name con il prefisso `[CU]` come su HubSpot; Company ID = link della company HubSpot (`https://app-eu1.hubspot.com/contacts/25674234/record/0-2/<id>`); Market dal menu. Name of the requester è a testo lungo: Invio va a capo, si invia con Cmd+Invio o Submit.
+- **Verifica** dopo l'invio: Composio non ha una connessione Google Sheets, quindi apri il foglio in Chrome e leggi la scheda con `fetch('/spreadsheets/d/<id>/gviz/tq?tqx=out:csv&headers=0&sheet=<scheda>')` dalla pagina del foglio. La riga deve comparire sia nelle risposte sia in Below/Above 500.
+
 ## HubSpot
 
 - A chi va la segnalazione (Lifecycle Stage, Account Manager, CSM o Sales, SmartPay in copia) e lingua: guida `passare-caso-account-manager-csm-sales-lifecycle-stage`. Contestazioni di fattura: guida `a-chi-passare-caso-csm-account-manager-sales-finance`.
