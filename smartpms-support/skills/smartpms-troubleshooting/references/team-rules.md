@@ -27,6 +27,7 @@ Stile, firma e formattazione della risposta sono nella skill `team-support-voice
 | Limite dell'integrazione con un partner | `limiti-integrazioni-partner-segnalazione-risposta-cliente` |
 | Domande tecniche su Revyoos | `supporto-tecnico-revyoos` |
 | A chi passare un caso commerciale (Lifecycle Stage), HubSpot in inglese, SmartPay | `passare-caso-account-manager-csm-sales-lifecycle-stage` |
+| Cliente o lead vuole acquistare un prodotto: Upsell button (amendment) o nota a Fiorenzo | `cliente-lead-acquisto-prodotto-segnalazione-commerciale` |
 | CSM, Finance o Support Manager; contestazione di una fattura | `a-chi-passare-caso-csm-account-manager-sales-finance` |
 | Passaggio da annuale a mensile, cambio di piano | `passaggio-abbonamento-annuale-mensile-cambio-piano` |
 | Aggiungere o togliere unità o strutture, canone sotto le 10 unità | `variazione-abbonamento-aggiunta-rimozione-unita-strutture` |
