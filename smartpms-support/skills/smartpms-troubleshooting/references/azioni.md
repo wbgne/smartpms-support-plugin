@@ -162,6 +162,14 @@ Quando si rimborsa e chi approva: guida SmartPMS `overbooking-rimborso-penale-tr
 - A chi va la segnalazione (Lifecycle Stage, Account Manager, CSM o Sales, SmartPay in copia) e lingua: guida `passare-caso-account-manager-csm-sales-lifecycle-stage`. Contestazioni di fattura: guida `a-chi-passare-caso-csm-account-manager-sales-finance`.
 - Tutto ciò che si scrive su HubSpot (task, note, descrizioni) va **in inglese**, fin dalla prima bozza.
 
+### Deal Add/Remove units (variazione di unità o strutture)
+
+- Quando aprirlo e cosa rispondere al cliente: guida `variazione-abbonamento-aggiunta-rimozione-unita-strutture`. Qui i campi.
+- Si apre sulla **company**, non da Deals > Create deal, con due aggiornamenti separati e in quest'ordine: prima `addremove_units` (Yes), `addremove_units_number_of_units` (positivo se si aggiunge, negativo se si toglie, es. `-4`) e `addremove_units_zendesk_ticket_link`; poi `upsell_button__multi_select_` con il prodotto **aggiunto** ai valori già presenti (è un multi-select: non sovrascriverlo). È l'Upsell button a creare il deal: con l'ordine invertito il deal nasce senza unità né link. `upselling__referring_agent` non si compila. Un deal per prodotto.
+- Mostra all'agente i valori prima di scrivere. Dopo, verifica che tra i deal della company ci sia il deal di amendment del prodotto con i tre campi compilati, e aggiungi la nota in inglese (strutture, unità, data voluta, link al ticket).
+- Per le variazioni di unità non si usano più la side conversation a Finance né la macro «PMS | MRR Change Escalation», e non si passa il ticket all'Activations Team.
+- Il ticket **OB Handover** che arriva a deal vinto è la configurazione da fare (Smartpms L1 per SmartPMS, Activations Team per gli altri prodotti): su quel ticket non si apre un altro deal.
+
 ## Tempo lavorato su Zendesk
 
 - A fine gestione di ogni ticket il tempo che Claude ci ha lavorato in questa sessione **si somma** al tempo lavorato del ticket. **Non serve conferma** (salvo oltre i 120 minuti, sotto): riporta i valori nel resoconto finale.

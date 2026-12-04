@@ -30,7 +30,7 @@ Stile, firma e formattazione della risposta sono nella skill `team-support-voice
 | Cliente o lead vuole acquistare un prodotto: Upsell button (amendment) o nota a Fiorenzo | `cliente-lead-acquisto-prodotto-segnalazione-commerciale` |
 | CSM, Finance o Support Manager; contestazione di una fattura; configurazione chiesta dopo la chiusura dell'onboarding | `a-chi-passare-caso-csm-account-manager-sales-finance` |
 | Passaggio da annuale a mensile, cambio di piano | `passaggio-abbonamento-annuale-mensile-cambio-piano` |
-| Aggiungere o togliere unità o strutture, canone sotto le 10 unità | `variazione-abbonamento-aggiunta-rimozione-unita-strutture` |
+| Aggiungere o togliere unità o strutture (tutti i prodotti): deal Add/Remove units, ticket OB Handover, aumenti urgenti | `variazione-abbonamento-aggiunta-rimozione-unita-strutture` |
 | Risarcimento o rimborso per un problema tecnico, soglia dei 500 € | `risarcimento-rimborso-problema-tecnico` |
 | PEC, diffide, privacy e GDPR, PEC di disdetta | `pec-richieste-legali-privacy-gdpr` |
 | Report o estrazione su misura | `cliente-chiede-report-estrazione-su-misura` |
