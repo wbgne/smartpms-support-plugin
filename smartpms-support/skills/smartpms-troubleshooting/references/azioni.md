@@ -169,7 +169,7 @@ Quando si rimborsa e chi approva: guida SmartPMS `overbooking-rimborso-penale-tr
 - Valori interni (verificati il 04/12/2026): `addremove_units` è un'enumerazione con il solo valore `Yes`; `addremove_units_number_of_units` è un numero; il link è testo. Nell'Upsell button SmartPMS si scrive **`Ciaobooking`** (l'etichetta mostra "SmartPMS"); Smartpricing, Smartchat e Smartconnect hanno valore uguale all'etichetta (`Smartpricing`, `Smartchat`, `Smartconnect`). Le varianti Premium/Ultra sono valori a parte: per le unità si usa il prodotto base.
 - Mostra all'agente i valori prima di scrivere. Dopo, verifica che tra i deal della company ci sia il deal di amendment del prodotto con i tre campi compilati, e aggiungi la nota in inglese (strutture, unità, data voluta, link al ticket).
 - Per le variazioni di unità non si usano più la side conversation a Finance né la macro «PMS | MRR Change Escalation», e non si passa il ticket all'Activations Team.
-- Il ticket **OB Handover** che arriva a deal vinto è la configurazione da fare (Smartpms L1 per SmartPMS, Activations Team per gli altri prodotti): su quel ticket non si apre un altro deal.
+- Il ticket **OB Handover** che arriva a deal vinto (oggetto con `[OB Handover]`) è la configurazione da fare (Smartpms L1 per SmartPMS, Activations Team per gli altri prodotti): su quel ticket non si apre un altro deal.
 
 ## Tempo lavorato su Zendesk
 
