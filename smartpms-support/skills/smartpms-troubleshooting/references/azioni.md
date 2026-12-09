@@ -55,6 +55,12 @@ Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 - Prima cerca duplicati con JQL su CIAOB. Bozza **in inglese**, nello stile dei bug recenti: descrizione, evidenze (payload/ID), Root cause (file:metodo), Expected, Workaround, Real case (con "Zendesk (internal tracking): #id"), Steps to reproduce. **Mostra la bozza e crea solo dopo un sì.** Poi cita il codice CIAOB nella risposta Zendesk e metti il ticket in Pending Internal.
 - **Task, non Bug**: per una miglioria chiesta dai colleghi interni, o per un difetto notato durante l'analisi che non è quello del ticket del cliente. Stessa struttura in inglese (Context, Request, Expected, Real case, Related) e collegamento "Relates" al bug correlato (`createJiraIssueLink`).
 
+### Collegare un bug CIAOB al ticket (Pluno)
+
+- Il collegamento si fa dall'app **Pluno** nella barra laterale del ticket Zendesk: nei tool di Composio e di Pluno MCP non c'è un'azione per farlo. Serve Claude in Chrome con la sessione Zendesk dell'agente; se compare la pagina di accesso, l'accesso lo fa l'agente.
+- Passi: apri il ticket, chiudi il benvenuto di Pluno se compare, clicca l'icona di Pluno nella barra a destra, nella card **Escalation** clicca l'icona del link accanto a "Escalate to Jira", lascia l'istanza `smartpricing-it`, cerca la chiave (es. CIAOB-3537), selezionala e clicca **Link**. La card "Linked Jira Issues" mostra il bug collegato.
+- Pluno scrive una nota interna ("Jira issue #… linked via Pluno") e aggiunge il tag `jira_escalated`: la nota riporta il ticket in Aperto. Subito dopo rimetti lo stato (di solito Pending Internal) via API e verificalo. Poi chiudi la scheda Zendesk: mostra ancora "Submit as Aperto" e un clic riaprirebbe il ticket (verificato sul ticket 126140).
+
 ## Feature request su Slack
 
 Quando aprirla e cosa scrivere: guida `feature-request-slack-da-ticket`.
