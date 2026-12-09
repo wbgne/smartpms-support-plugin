@@ -206,9 +206,11 @@ Quando si rimborsa e chi approva: guida SmartPMS `overbooking-rimborso-penale-tr
 Regola: guida `tool-claude-dato-mancante-errore-ticket-tool-mcp`.
 
 - Quando durante l'indagine un dato non è esposto dai tool dell'MCP Gateway o di Smarty MCP, oppure un tool ha un errore di descrizione o di logica, apri un ticket in L2 per Alessandro Trezza. **Non serve conferma**: riporta il ticket nel resoconto finale.
-- **Prima cerca i doppioni** con `ZENDESK_SEARCH_ZENDESK`, tra i ticket aperti con oggetto che inizia per `[Tool MCP]`. Se la richiesta esiste già non aprirne un'altra.
+- Vale anche per le **scritture senza tool**: se una modifica decisa con l'agente si può fare solo dal browser (PMS superadmin, SmartChannel o Intool in Claude in Chrome) perché nessun tool `prepare_*` la copre, apri il ticket per il tool che manca (es. creare tipologie e unità, #150595).
+- **Prima cerca i doppioni** con `ZENDESK_SEARCH_ZENDESK`, tra i ticket aperti con oggetto che inizia per `[Tool MCP]`. Se la stessa mancanza è già segnalata non aprirne un altro: aggiungi il nuovo caso come **nota interna** su quel ticket (numero del ticket del cliente e cosa hai dovuto fare a mano), così le richieste si sommano e la mancanza prende priorità. Dopo la nota rimetti lo stato che il ticket aveva prima e verificalo.
 - **Un ticket per ogni mancanza**, separato dal ticket del cliente, che segue il suo flusso normale e non cambia stato. Non è una side conversation.
 - **Creazione**: POST `https://smartness.zendesk.com/api/v2/tickets.json` via `proxy_execute`, senza `status` e senza assegnatario, con brand Smartpms (`16653484213276`), gruppo Smartpms L2 Support (`group_id: 16756021180700`), l'agente come `requester_id`, commento privato e oggetto `[Tool MCP] <dato o tool>`. **Niente tag `l2_payload_change`**: è solo per gli avvisi su Payload e farebbe sparire il ticket dalla vista L2 generica.
+- **Dopo la creazione rileggi gruppo e assegnatario**: un trigger può spostare il ticket in Smartpms L1 Support e assegnarlo a Pluno o Smarty (#150595, 09/12/2026). In quel caso rimetti `group_id: 16756021180700` e `assignee_id: null` in una update di soli campi, senza `status` (con `status: "new"` risponde 422), e rileggi.
 - **Testo**: quale tool o dato manca, a cosa serviva, dove l'hai preso nel frattempo e il numero del ticket del cliente, senza dati personali dei clienti.
 
 ## Casi Zendesk particolari
