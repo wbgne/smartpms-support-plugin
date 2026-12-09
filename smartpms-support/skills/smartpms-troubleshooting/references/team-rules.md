@@ -54,6 +54,7 @@ Stile, firma e formattazione della risposta sono nella skill `team-support-voice
 | Nuova struttura in una nuova sotto-azienda | `nuova-struttura-nuova-sotto-azienda` |
 | Spostare una struttura in un'altra azienda | `spostamento-struttura-altra-azienda-property-move` |
 | Nuovo annuncio Booking.com | `attivazione-booking-smartchannel` |
+| Import dello storico prenotazioni dal file del cliente: lo fa L1 (kit del Gateway + Import Wizard), non va a L2 salvo i criteri della guida; prenotazioni OTA future mai da file, anche se il cliente le chiede o Davide le ha promesse; `created_at` obbligatoria | `import-storico-prenotazioni-procedura` |
 | Prenotazioni duplicate o da eliminare definitivamente | playbook `prenotazioni-eliminare-definitivamente-cancellate` |
 | Stripe diretto dismesso, SmartPay | playbook `smartpay-migrazione-stripe-nativo` |
 | Promozioni del PMS che non arrivano a Booking o Airbnb | `booking-engine-extra-promozioni` |
