@@ -18,6 +18,17 @@ Prima della bozza leggi:
 
 Stile, firma e formattazione della risposta sono nella skill `team-support-voice`, che legge la guida `voce-del-team-risposte-clienti`.
 
+## Prima di proporre un passaggio (L2, Finance, Activations, partner)
+
+Chi se ne occupa lo decide il campo **`criteriaEscalation`** (sezione "Criteria Escalation") del documento del caso, non una tua valutazione.
+
+1. Cerca il playbook o la guida interna del caso (`searchDocs` con le parole del cliente, poi `getDoc`; questo indice ne riporta molti) e leggi `criteriaEscalation`. Per le regole trasversali vale la guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
+2. Proponi il passaggio **solo se quel campo lo prevede per il caso**. Se il documento dice che il caso lo gestisce L1 (es. "la procedura è interamente L1"), niente side conversation: nella nota all'agente indica titolo e link della guida e il passo da seguire (fase e passo, es. "Fase 1, passo 2").
+3. Se non trovi un documento pertinente, o il criterio che useresti è marcato NON CONFERMATO in un documento di prodotto, scrivilo esplicitamente nella nota ("Nessuna guida su Docs per questo caso" / "criterio non confermato") e lascia la decisione all'agente: non inventare criteri.
+4. Nel testo di ogni passaggio (side conversation, nota per il collega) cita **titolo e link del documento** e **il criterio** che lo giustifica, con le sue parole.
+
+Un caso già gestito da una procedura L1 non si scala per completezza, anche se la storia del ticket è lunga o ci sono state escalation passate sullo stesso cliente: segui la procedura e scala solo al verificarsi di un suo criterio.
+
 ## Indice per tema
 
 | Situazione | Guida (slug) |
@@ -55,6 +66,8 @@ Stile, firma e formattazione della risposta sono nella skill `team-support-voice
 | Spostare una struttura in un'altra azienda | `spostamento-struttura-altra-azienda-property-move` |
 | Nuovo annuncio Booking.com | `attivazione-booking-smartchannel` |
 | Import dello storico prenotazioni dal file del cliente: lo fa L1 (kit del Gateway + Import Wizard), non va a L2 salvo i criteri della guida; prenotazioni OTA future mai da file, anche se il cliente le chiede o Davide le ha promesse; `created_at` obbligatoria | `import-storico-prenotazioni-procedura` |
+| Prima di qualsiasi import storico: `created_at` vuota o mancante nel file → al cliente il template *Richiesta data di prenotazione* della guida (Fase 1, passo 2), non un'escalation; si importa senza solo se il cliente lo accetta per iscritto | `import-storico-prenotazioni-procedura` |
+| Import dell'anagrafica clienti (Intool, Clients Import): interamente L1, adattamento del file e rollback compresi, non si scala | `intool-import-anagrafica-clienti` |
 | Prenotazioni duplicate o da eliminare definitivamente | playbook `prenotazioni-eliminare-definitivamente-cancellate` |
 | Stripe diretto dismesso, SmartPay | playbook `smartpay-migrazione-stripe-nativo` |
 | Promozioni del PMS che non arrivano a Booking o Airbnb | `booking-engine-extra-promozioni` |
