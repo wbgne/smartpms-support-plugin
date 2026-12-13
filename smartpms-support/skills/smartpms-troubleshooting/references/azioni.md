@@ -8,6 +8,12 @@ Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 
 - Sempre come **side conversation nello stesso ticket Zendesk**, verso il gruppo **Smartpms L2 Support** (`support_group_id: 16756021180700`), **senza assegnatario**. Non Slack, non nota interna.
 - Tool: `ZENDESK_CREATE_SIDE_CONVERSATION` con `to: [{support_group_id: 16756021180700}]` (in Composio si trova solo con `search_strategy: "tool_search"`).
+- **Sempre nel formato della macro «PMS | L2 Escalation»** (id `29991944443420`). Le macro con azione side conversation non si applicano via API, quindi se ne riproducono contenuto ed effetti:
+  - oggetto `[TOPIC] - Breve riepilogo` (es. `[Preventivi] - Pagina ospite in italiano con lingua del destinatario tedesco`); con ⚠️ prima del topic se è urgente;
+  - corpo con le sezioni della macro, nell'ordine: 🆔 Azienda · Proprietà (ID) · ID interno (prenotazione / configurazione / unità); 🔗 ID esterno con il channel usato (Octorate / MyChannel / SmartChannel), da togliere se non serve; **Descrizione** (cosa succede, cosa dovrebbe succedere, cosa hai già controllato, cosa serve da L2); 📄 Doc usata (link, "non trovata" o "non esiste");
+  - sul padre: tag `escalation_form` con PUT `/api/v2/tickets/{padre}/tags.json` `{"tags":["escalation_form"]}` (aggiunge senza togliere gli altri; `additional_tags` nella update del ticket viene ignorato, #151673), poi Pending Internal.
+  
+  Il testo della macro si rilegge con GET `/api/v2/macros/29991944443420.json`: se cambia, segui la versione nuova.
 - **Una side conversation per ogni problematica**: mai più bug nella stessa escalation, anche se arrivano dallo stesso ticket.
 - Passa **sempre `html_body`** formattato (`<h3>`/`<strong>` per i titoli, `<ul>/<ol>`, `<code>` per ID e batch). Con il solo `body` testuale Zendesk perde a capo ed elenchi. Il messaggio non è modificabile dopo l'invio: mostra il testo all'agente e chiedi conferma prima di crearla.
 - Contenuto: ID interni delle prenotazioni, cronologia in UTC, batch, cosa è stato verificato e cosa si chiede di verificare, più titolo e link del documento Docs e il suo criterio di escalation che giustifica il passaggio (`team-rules.md`, "Prima di proporre un passaggio"). Senza un criterio del documento la side conversation non si propone.
