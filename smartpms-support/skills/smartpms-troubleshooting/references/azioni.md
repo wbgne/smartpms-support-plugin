@@ -110,6 +110,7 @@ Quando aprirla e cosa scrivere: guida `feature-request-slack-da-ticket`.
   - Lo script mette il link del ticket, il mese in colonna A solo sulla prima riga del mese e lascia **Status** vuoto. Se il ticket è già nel foglio si ferma senza scrivere: non duplicare. `--dry-run` mostra la riga senza scriverla.
   - Esito: `OK riga N` con i valori riletti dal foglio. **Non rieseguire dopo un OK.**
 - Errori: "login gcloud scaduto" → l'agente esegue `gcloud auth login` in un terminale (non puoi farlo tu: è interattivo); "non può impersonare" → l'agente non è nel gruppo `cs-team@smartpricing.it`, avvisa il responsabile del supporto; "gcloud non è installato" → passo 5 del setup nel README del plugin. In questi casi mostra la riga (Brand, Reporter, Link, Expected Outcome) nel messaggio finale e l'agente la incolla a mano.
+- Errore `exceeds grid limits` sul `copyPaste`: la scheda "Pluno Fixes" è piena. Lo script non aggiunge righe: aggiungile tu con lo stesso service account (`gcloud auth print-access-token --impersonate-service-account=copilot-sheets@smartness-prod.iam.gserviceaccount.com --scopes=https://www.googleapis.com/auth/spreadsheets`), POST `spreadsheets/{id}:batchUpdate` con `{"requests":[{"appendDimension":{"sheetId":<id della scheda>,"dimension":"ROWS","length":200}}]}`, poi rilancia lo script una volta sola (13/12, #150982: da 854 a 1054 righe).
 
 ## Messaggi ai colleghi su Slack
 
