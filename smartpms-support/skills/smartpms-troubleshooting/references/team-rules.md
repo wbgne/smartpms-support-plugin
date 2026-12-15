@@ -18,7 +18,7 @@ Prima della bozza leggi:
 
 Stile, firma e formattazione della risposta sono nella skill `team-support-voice`, che legge la guida `voce-del-team-risposte-clienti`.
 
-## Prima di proporre un passaggio (L2, Finance, Activations, partner)
+## Prima di proporre un passaggio (L2, Finance, Smartpricing L1, partner)
 
 Chi se ne occupa lo decide il campo **`criteriaEscalation`** (sezione "Criteria Escalation") del documento del caso, non una tua valutazione.
 

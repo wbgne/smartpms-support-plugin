@@ -1,6 +1,6 @@
 # Azioni del team Support SmartPMS
 
-Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo file prima di** creare una side conversation (L2, Finance, Activations, Smartpricing, Octorate), spostare un ticket al team di un altro prodotto, aprire un'issue Jira, pubblicare una feature request o scrivere a un collega su Slack, segnare un errore di Davide (Pluno), scrivere in Payload o su HubSpot, aggiornare il tempo lavorato del ticket, o gestire uno dei casi Zendesk particolari in fondo. **Quando** fare ognuna di queste cose lo dicono le guide del team su Docs (indice in `team-rules.md`); qui ci sono solo gruppi, ID, API e script per farle.
+Regole di dettaglio per agire fuori dalla risposta al cliente. **Leggi questo file prima di** creare una side conversation (L2, Finance, Smartpricing, Octorate), spostare un ticket al team di un altro prodotto, aprire un'issue Jira, pubblicare una feature request o scrivere a un collega su Slack, segnare un errore di Davide (Pluno), scrivere in Payload o su HubSpot, aggiornare il tempo lavorato del ticket, o gestire uno dei casi Zendesk particolari in fondo. **Quando** fare ognuna di queste cose lo dicono le guide del team su Docs (indice in `team-rules.md`); qui ci sono solo gruppi, ID, API e script per farle.
 
 ## Escalation L2 = side conversation
 
@@ -18,7 +18,7 @@ Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 - Passa **sempre `html_body`** formattato (`<h3>`/`<strong>` per i titoli, `<ul>/<ol>`, `<code>` per ID e batch). Con il solo `body` testuale Zendesk perde a capo ed elenchi. Il messaggio non è modificabile dopo l'invio: mostra il testo all'agente e chiedi conferma prima di crearla.
 - Contenuto: ID interni delle prenotazioni, cronologia in UTC, batch, cosa è stato verificato e cosa si chiede di verificare, più titolo e link del documento Docs e il suo criterio di escalation che giustifica il passaggio (`team-rules.md`, "Prima di proporre un passaggio"). Senza un criterio del documento la side conversation non si propone.
 - Per rispondere nella stessa side conversation (nessun tool Composio dedicato): `proxy_execute` in COMPOSIO_REMOTE_WORKBENCH, POST `https://smartness.zendesk.com/api/v2/tickets/{ticket}/side_conversations/{id}/reply` con `{"message": {"to": [{"support_group_id": 16756021180700}], "body": ..., "html_body": ...}}` (`to` è obbligatorio). In alternativa, un commento pubblico sul ticket figlio (`ZENDESK_REPLY_ZENDESK_TICKET` con l'ID del figlio) entra nella side conversation come `reply` verso il gruppo L2 (verificato sul ticket 121062), ma Zendesk aggiunge la firma dell'agente: preferisci la POST. In entrambi i casi poi rimetti il padre in Pending Internal e verificalo.
-- Dopo l'escalation il ticket va in **Pending Internal** (`custom_status_id: 15294614941468`). Vale anche per le side conversation verso Finance Team e Activations Team. Dopo ogni risposta pubblica su un ticket in escalation, reimposta Pending Internal e verificalo.
+- Dopo l'escalation il ticket va in **Pending Internal** (`custom_status_id: 15294614941468`). Vale anche per le side conversation verso Finance Team e Smartpricing L1. Dopo ogni risposta pubblica su un ticket in escalation, reimposta Pending Internal e verificalo.
 - Il ticket figlio che Zendesk crea per la side conversation risulta assegnato al Virtual Agent e al gruppo di supporto standard: va bene così, non riassegnarlo e non segnalarlo.
 - **Side conversation aperta per errore** (es. il bug era già su Jira): chiudila con PUT `/api/v2/tickets/{padre}/side_conversations/{id}` `{"side_conversation":{"state":"closed"}}`, poi metti in Solved il figlio (assegnatario + Category/Topic/Ticket Type/Resolution Cause/Opened by) e rimetti il padre in Pending Internal: chiudere la side conversation lo riporta in Aperto.
 
@@ -26,12 +26,12 @@ Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 
 - Il brand dell'escalation è **il brand del ticket padre**. Brand Zendesk: Smartpms `16653484213276`, Smartpricing `13500829701020` (default), Smartchat `21097520438172`, Smartconnect `27513874501020`, Smartsite `26399265894428`.
 - Leggi `brand_id` del padre prima di creare la side conversation. Dopo la creazione trova il figlio (search `via:side_conversation`, `external_id` = `zen:side_conversation:<uuid>:ticket:<padre>`) e fai una GET. Se il `brand_id` è diverso da quello del padre, correggilo con PUT `/api/v2/tickets/{figlio}.json` `{"ticket":{"brand_id":...}}`. Il figlio eredita il brand alla creazione, ma i trigger "CiaoBooking re-alignment" e "CiaoBooking re-alignment (copia)" possono cambiarlo subito dopo. Il controllo va fatto su ogni side conversation (L2, L1, Finance).
-- **Eccezione: le side conversation verso l'Activations Team** (`support_group_id: 21134523231388`) **restano sempre su Smartpricing**, anche se il padre è Smartpms, perché le attivazioni sono di Smartpricing.
+- **Eccezione: le side conversation verso Smartpricing L1** (`support_group_id: 17896873237916`) vanno sul brand **Smartpricing**, anche se il padre è Smartpms (sotto, "Temi di altri prodotti su un ticket Smartpms").
 - Quando correggi il brand, il trigger "[Brand for HS]" allinea da solo il campo custom `23829217684892`: va bene così.
 
 ### Temi di altri prodotti su un ticket Smartpms
 
-- Chi gestisce cosa (ticket intero o side conversation, Activations Team): guida `ticket-smartpms-richieste-altri-prodotti-attivazioni`. Qui sotto gruppi, brand e API.
+- Chi gestisce cosa (ticket intero o side conversation): guida `ticket-smartpms-richieste-altri-prodotti-attivazioni`. Qui sotto gruppi, brand e API. Dal 15/12/2026 l'Activations Team non prende più nulla: attivazioni e disattivazioni di Smartpricing, SmartChat e Smartconnect vanno a Smartpricing L1.
 
 **Nessuna richiesta Smartpms nel ticket: si sposta il ticket intero.** Niente side conversation e niente risposta al cliente, chiunque sia il requester (l'account lo controlla il team che lo riceve).
 
@@ -40,15 +40,14 @@ Quando scalare: guida `escalation-l2-jira-feature-request-chi-se-ne-occupa`.
 | Smartpricing | Smartpricing L1 `17896873237916` | Smartpricing `13500829701020` |
 | SmartChat | Smartpricing L1 `17896873237916` | Smartchat `21097520438172` |
 | Smartconnect | Smartpricing L1 `17896873237916` | Smartconnect `27513874501020` |
-| Attivazione o disattivazione su uno di questi prodotti | Activations Team `21134523231388` | Smartpricing `13500829701020` |
+| Attivazione o disattivazione su uno di questi prodotti | Smartpricing L1 `17896873237916` | quello del prodotto, come sopra |
 
 - Una sola PUT `/api/v2/tickets/{id}.json` con nota interna (`comment` con `public: false`: cosa chiede il cliente, per il team che lo riceve), `assignee_id: null`, `group_id`, `brand_id` e `ticket_form_id: 13500856062620`. Mostra prima la nota all'agente e chiedi conferma. **Brand e gruppo nella stessa update**: se cambi solo il `brand_id` un trigger lo riporta indietro. Il form è quello predefinito, accettato su tutti e tre i brand anche se è riservato a Smartpricing.
 - Controlla nella risposta che gruppo e brand siano quelli mandati (verificato sul ticket 132495). Lo stato non si reimposta e niente Pending Internal: la nota lo porta ad Aperto e ora il ticket è di quel team.
-- Il passaggio all'Activations Team fa scattare il trigger "Add / Remove Units (Activations tag)", che mette il tag `activations` e il topic CB: va bene così.
 
 **C'è anche una richiesta Smartpms: side conversation solo per l'altra parte.** Il ticket resta su Smartpms e la parte Smartpms si risponde nel ticket.
 
-- Attivazioni e disattivazioni: side conversation all'Activations Team (brand in "Brand della side conversation").
+- Attivazioni e disattivazioni di Smartpricing, SmartChat o Smartconnect: side conversation a **Smartpricing L1 Support**, come gli altri temi di quei prodotti (punto sotto).
 - Un altro tema **Smartpricing, SmartChat o Smartconnect** (es. competitor disattivati) va in **side conversation al gruppo "Smartpricing L1 Support"** (`support_group_id: 17896873237916`), con **il cliente come requester** del ticket figlio, così L1 Smartpricing gli risponde direttamente.
 - Brand del figlio = **Smartpricing** (`13500829701020`), eccezione alla regola "brand del padre". Alla creazione i trigger spostano il figlio su brand Smartpms e gruppo Smartpms L1 (`16743124489628`); se cambi solo il `brand_id` un trigger lo riporta indietro. Funziona solo mandando **`brand_id` 13500829701020 e `group_id` 17896873237916 nella stessa update**.
 - Requester: `data: {requester_id: <cliente>}` (l'organizzazione si allinea da sola). Il figlio è privato: al cliente non arriva nulla finché L1 non risponde in pubblico. Verifica con GET `/api/v2/tickets/{figlio}/audits.json` (la ricerca Zendesk restituisce dati in ritardo). Il padre va in Pending Internal.
@@ -183,8 +182,8 @@ Quando si rimborsa e chi approva: guida SmartPMS `overbooking-rimborso-penale-tr
 - Il deal compare dopo uno o due minuti, con owner il CSM della company; il workflow svuota `addremove_units` e `upsell_button__multi_select_` sulla company. Per il deal successivo aspetta che il primo compaia (ricerca dei deal associati alla company con `createdate` di oggi), poi ricompila i tre campi e l'Upsell button. Nelle note dei deal collegati scrivi l'ID dell'altro deal.
 - Valori interni (verificati il 04/12/2026): `addremove_units` è un'enumerazione con il solo valore `Yes`; `addremove_units_number_of_units` è un numero; il link è testo. Nell'Upsell button SmartPMS si scrive **`Ciaobooking`** (l'etichetta mostra "SmartPMS"); Smartpricing, Smartchat e Smartconnect hanno valore uguale all'etichetta (`Smartpricing`, `Smartchat`, `Smartconnect`). Le varianti Premium/Ultra sono valori a parte: per le unità si usa il prodotto base.
 - Mostra all'agente i valori prima di scrivere. Dopo, verifica che tra i deal della company ci sia il deal di amendment del prodotto con i tre campi compilati, e aggiungi la nota in inglese (strutture, unità, data voluta, link al ticket).
-- Per le variazioni di unità non si usano più la side conversation a Finance né la macro «PMS | MRR Change Escalation», e non si passa il ticket all'Activations Team.
-- Il ticket **OB Handover** che arriva a deal vinto (oggetto con `[OB Handover]`) è la configurazione da fare (Smartpms L1 per SmartPMS, Activations Team per gli altri prodotti): su quel ticket non si apre un altro deal.
+- Per le variazioni di unità non si usano più la side conversation a Finance né la macro «PMS | MRR Change Escalation», e non si passa il ticket a un altro team.
+- Il ticket **OB Handover** che arriva a deal vinto (oggetto con `[OB Handover]`) è la configurazione da fare (Smartpms L1 per SmartPMS, Smartpricing L1 per gli altri prodotti): su quel ticket non si apre un altro deal.
 
 ## Tempo lavorato su Zendesk
 
