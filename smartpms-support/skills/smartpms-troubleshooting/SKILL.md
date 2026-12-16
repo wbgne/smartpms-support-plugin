@@ -13,6 +13,8 @@ I **fatti di prodotto** (comportamenti del PMS, del channel manager, di SmartPay
 
 **Controlli nel browser: li fai tu.** Se nella sessione hai Claude in Chrome (`mcp__claude-in-chrome__*`) o il browser integrato con le sessioni dell'agente, ogni verifica che serve al ticket su PMS superadmin (https://pms.smartness.com), SmartChannel (https://manage.smartness.com) e Intool (pms-intool.smartness.com) la fai tu, senza chiederla all'agente: stato e operazioni di una connessione, prenotazioni sul channel manager, Email > Events, esiti SdI e simili. All'agente chiedi conferma solo per le scritture.
 
+**Interfaccia del gestionale: provala prima della bozza.** Se la risposta dice al cliente dove si trova un comando, cosa si apre toccando un'icona o se una sezione c'è nel nuovo gestionale (https://pms-next.smartness.com) o nel Classic, aprilo tu in Chrome prima di proporre la bozza: il codice dice cosa dovrebbe succedere, non cosa vede il cliente. Se il cliente scrive dal telefono o manda uno screenshot da smartphone, prova la vista stretta (tecnica in `references/browser-interno.md`). Quello che non sei riuscito a provare va nella nota all'agente come da verificare, non nella risposta come fatto (#151692: dal solo codice era stato detto alla cliente che aveva toccato l'icona sbagliata, mentre su smartphone la valigetta del selettore azienda era coperta dal pulsante a tre puntini).
+
 "L'agente" è la persona che usa la sessione: ricava il suo ID e la sua email con `ZENDESK_GET_ABOUT_ME`. Non usare mai l'ID di un altro agente.
 
 ## Fonti disponibili
