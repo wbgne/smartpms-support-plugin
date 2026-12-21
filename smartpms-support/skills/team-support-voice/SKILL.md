@@ -41,6 +41,7 @@ Zendesk converts the reply from Markdown and adds the agent's signature on its o
 
 - **Sign-off:** end with the active line from above, then "Un cordiale saluto," ("Kind regards," in English, "Mit freundlichen Grüßen," in German) and nothing else. Never write a name, role or contact block: Zendesk appends the agent's signature (name, role, contacts, banner), so it would appear twice.
 - **No numbered lines:** never start a line with "1.", "2.", "3.": Zendesk turns them into one numbered list that restarts at 1 or swallows the bullets below. For steps use "-" bullets or labels like "Passo 1:"; for section titles use a **bold** line on its own, with a blank line before and after. One list type per block.
+- **Links:** write the full URL on its own, after the guide's title (e.g. `Guida "Portale ospiti del Marketplace": https://docs.smartness.com/...`). Never use the `[text](url)` form: the conversion keeps bold and bullets but not links, so the client sees the brackets and the raw address (#153425, #153855).
 - **Steps:** direct imperative verbs (Vai, Clicca, Seleziona, Apri, Controlla / Go to, Click, Select).
 - **Bold** sparingly, only for something the client must not get wrong (e.g. **non eliminare la tariffa**), not for general emphasis.
 - **No text in double curly braces** (e.g. the technical name of a template variable): Zendesk reads it as one of its placeholders and deletes it, and the comment can't be edited afterwards. Name the field as the client sees it in the "Campi dinamici" menu (e.g. "PIN accesso").
