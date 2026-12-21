@@ -250,7 +250,7 @@ Cosa fare: guida `ticket-zendesk-particolari-pec-helium-chat-agente-ai-dati-cart
 - **Allegati con dati di carte** inviati dal cliente: vanno oscurati, ma è una cancellazione permanente, quindi la fa l'agente a mano.
 - **Ticket aperto da noi verso un cliente che non ci ha scritto** (es. segnalazione di un collega su Slack): se la risposta è già il primo commento del POST `/api/v2/tickets.json`, al cliente non parte nessuna email. Un trigger mette anche **Channel Source** (`14070370475420`) su `chat` e un altro cambia l'assegnatario. Quindi, in tre passi via `proxy_execute`:
   - POST con un commento privato che spiega da dove arriva la segnalazione (Zendesk vuole un commento alla creazione), oggetto, `requester_id` = cliente, brand Smartpms, gruppo e campi CB; poi rimetti l'agente come assegnatario;
-  - PUT con soli campi: Channel Source `email`;
+  - PUT con soli campi: Channel Source `email` e `ticket_form_id: 13500856062620` (il trigger "CB > Chat - Default Form Assignment" mette il form chat `16744532897436`);
   - PUT con la risposta (`comment: {body, public: true, author_id: <agente>}`), stato e assegnatario.
   
   Verifica negli audit che ci sia un evento `Notification` con il requester tra i `recipients` (#150666: nessuna email al primo invio, partita dopo Channel Source `email` e la risposta in update). Rileggi anche i campi CB: un'automazione può cambiare Category dopo la creazione.
