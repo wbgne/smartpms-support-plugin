@@ -42,7 +42,7 @@ Un caso già gestito da una procedura L1 non si scala per completezza, anche se 
 | CSM, Finance o Support Manager; contestazione di una fattura; configurazione chiesta dopo la chiusura dell'onboarding | `a-chi-passare-caso-csm-account-manager-sales-finance` |
 | Passaggio da annuale a mensile, cambio di piano | `passaggio-abbonamento-annuale-mensile-cambio-piano` |
 | Aggiungere o togliere unità o strutture (tutti i prodotti): deal Add/Remove units, ticket OB Handover, aumenti urgenti | `variazione-abbonamento-aggiunta-rimozione-unita-strutture` |
-| Risarcimento o rimborso per un problema tecnico, soglia dei 500 € | `risarcimento-rimborso-problema-tecnico` |
+| Risarcimento o rimborso per un problema tecnico, non da overbooking (qualsiasi importo: Account Manager o CSM) | `risarcimento-rimborso-problema-tecnico` |
 | PEC, diffide, privacy e GDPR, PEC di disdetta | `pec-richieste-legali-privacy-gdpr` |
 | Report o estrazione su misura | `cliente-chiede-report-estrazione-su-misura` |
 | Formazione dedicata o chiamata di verifica | `formazione-dedicata-chiamata-verifica` |
@@ -71,7 +71,7 @@ Un caso già gestito da una procedura L1 non si scala per completezza, anche se 
 | Prenotazioni duplicate o da eliminare definitivamente | playbook `prenotazioni-eliminare-definitivamente-cancellate` |
 | Stripe diretto dismesso, SmartPay | playbook `smartpay-migrazione-stripe-nativo` |
 | Promozioni del PMS che non arrivano a Booking o Airbnb | `booking-engine-extra-promozioni` |
-| Rimborso di un overbooking o compensazione sotto i 500 € | `overbooking-rimborso-penale-tremendous` |
+| Rimborso di un overbooking per causa SmartPMS | `overbooking-rimborso-penale-tremendous` |
 
 ## Istruzioni per Claude
 
