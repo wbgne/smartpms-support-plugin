@@ -25,6 +25,7 @@ I **fatti di prodotto** (comportamenti del PMS, del channel manager, di SmartPay
 | **Smarty MCP** | `search_code`, `get_file_content`, `search_ticket_evidence`, `ask_product_question` | Codice (`cb-backend` = backend PMS, `smartness-pms-webapp` = frontend, `cb-channel-go` = SmartChannel) e ticket analizzati |
 | **Composio (Zendesk)** | `COMPOSIO_MULTI_EXECUTE_TOOL` con i tool `ZENDESK_*` | Ticket, commenti, allegati, audit |
 | **Payload MCP** | `searchDocs`, `getDoc` | Guide, playbook e guide interne: comportamento previsto, fatti di prodotto, casi noti, bug aperti |
+| **Intool MCP** (se collegato) | `api_get`, `list_api_routes` | Dati di Intool in sola lettura. Template WhatsApp (SmartChat e Smartconnect) non accettato da Meta: `api_get` su `/api/intool-bff/automations/org/<ID organizzazione>/submission-errors` dà per ogni lingua stato, codice e messaggio di Meta, prima di chiedere un HAR. Elenco vuoto non vuol dire nessun errore: mancano gli invii di una sola lingua e i rifiuti dopo la revisione di Meta |
 
 I tool sono deferred: caricali con `ToolSearch` (`select:nome1,nome2`) in un'unica chiamata quando possibile.
 
