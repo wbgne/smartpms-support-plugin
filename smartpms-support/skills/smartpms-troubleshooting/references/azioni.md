@@ -239,6 +239,7 @@ Regola: guida `tool-claude-dato-mancante-errore-ticket-tool-mcp`.
 - **Creazione**: POST `https://smartness.zendesk.com/api/v2/tickets.json` via `proxy_execute`, senza `status` e senza assegnatario, con brand Smartpms (`16653484213276`), gruppo Smartpms L2 Support (`group_id: 16756021180700`), l'agente come `requester_id`, commento privato e oggetto `[Tool MCP] <dato o tool>`. **Niente tag `l2_payload_change`**: è solo per gli avvisi su Payload e farebbe sparire il ticket dalla vista L2 generica.
 - **Dopo la creazione rileggi gruppo e assegnatario**: un trigger può spostare il ticket in Smartpms L1 Support e assegnarlo a Pluno o Smarty (#150595, 09/12/2026). In quel caso rimetti `group_id: 16756021180700` e `assignee_id: null` in una update di soli campi, senza `status` (con `status: "new"` risponde 422), e rileggi.
 - **Testo**: quale tool o dato manca, a cosa serviva, dove l'hai preso nel frattempo e il numero del ticket del cliente, senza dati personali dei clienti.
+- **MCP di Intool**: errori, dati mancanti o dati che non dovrebbe esporre non vanno ad Alessandro Trezza. Si segnalano a Giovanni Lorenzini con una task nella board Jira dell'A-Team. Mostra il testo all'agente e creala solo con il suo ok.
 
 ## Casi Zendesk particolari
 
