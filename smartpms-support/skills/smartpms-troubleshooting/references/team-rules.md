@@ -42,6 +42,7 @@ Un caso già gestito da una procedura L1 non si scala per completezza, anche se 
 | CSM, Finance o Support Manager; contestazione di una fattura; configurazione chiesta dopo la chiusura dell'onboarding | `a-chi-passare-caso-csm-account-manager-sales-finance` |
 | Passaggio da annuale a mensile, cambio di piano | `passaggio-abbonamento-annuale-mensile-cambio-piano` |
 | Aggiungere unità o strutture (tutti i prodotti): deal Add/Remove units, ticket OB Handover, aumenti urgenti. Toglierle: subito, senza deal; con una data futura riscrive il cliente | `variazione-abbonamento-aggiunta-rimozione-unita-strutture` |
+| Cliente chiede un altro portale: 4 canali per azienda con Standard (Google Hotel compreso), Premium dal quinto | `nuovo-portale-limite-canali-standard-premium` |
 | Risarcimento o rimborso per un problema tecnico, non da overbooking (qualsiasi importo: Account Manager o CSM) | `risarcimento-rimborso-problema-tecnico` |
 | PEC, diffide, privacy e GDPR, PEC di disdetta | `pec-richieste-legali-privacy-gdpr` |
 | Report o estrazione su misura | `cliente-chiede-report-estrazione-su-misura` |
