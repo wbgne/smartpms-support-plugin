@@ -75,7 +75,7 @@ Quando aprirla e cosa scrivere: guida `feature-request-slack-da-ticket`.
 
 - Canale **#sall-feature-requests-zendesk**, **una per richiesta**, con il template:
   ```
-  Product: Smartpms
+  Product: <Smartpms, Smartpricing, SmartChat o Smartconnect>
   Ticket:
   Organization:
   Assignee email:
@@ -83,20 +83,23 @@ Quando aprirla e cosa scrivere: guida `feature-request-slack-da-ticket`.
   Description:
   <descrizione, a capo dopo "Description:">
   ```
-  I nomi dei campi sono questi e solo questi (non "Ticket ID", non "Assignee"). Assignee email = email dell'assegnatario del ticket.
+  I nomi dei campi sono questi e solo questi (non "Ticket ID", non "Assignee"). Assignee email = email dell'assegnatario del ticket. Product = il prodotto a cui manca la funzione, anche se il ticket è arrivato da un altro brand.
+- **I limiti di un partner non vanno in questo canale** (il gestionale non ci manda un dato o le sue API non lo permettono): segui la guida `limiti-integrazioni-partner-segnalazione-risposta-cliente` (Smartpms → L2; Smartpricing, SmartChat e Smartconnect → #integration-feature-requests). Lo script non pubblica in quel canale.
 - **Non serve la conferma del testo**: pubblica direttamente e riporta il testo nel resoconto finale. Chiedi solo se l'agente non ha ancora deciso se aprire o meno la feature request.
 - Si pubblica con il bot Slack del team tramite lo script `scripts/post-feature-requests.sh` della skill:
   ```bash
   bash "${CLAUDE_SKILL_DIR}/scripts/post-feature-requests.sh" \
     --ticket 126140 --org "Organizzazione (struttura)" \
     --assignee <email assegnatario> --customer <email cliente> \
+    --product Smartpms \
     "Descrizione FR 1" "Descrizione FR 2"
   ```
+  - `--product` accetta `Smartpms` (predefinito), `Smartpricing`, `SmartChat` o `Smartconnect`: passalo sempre se la richiesta non riguarda Smartpms.
   - Ogni descrizione diventa un messaggio separato con l'intestazione del template. Nelle descrizioni metti esempi concreti (ID prenotazione, numero documento), senza dati personali degli ospiti.
   - Il token è uguale per tutti ed è in 1Password (vault Shared, voce `support-copilot - Slack`). Lo script lo legge dall'ambiente (`SLACK_BOT_TOKEN`, se l'organizzazione lo distribuisce nelle impostazioni gestite) o dal file `~/.config/smartpms/slack.env` (permessi 600, altrimenti si ferma). **Non stampare mai il token** (niente `env`, `echo $SLACK_BOT_TOKEN` o simili), **non leggere né modificare quel file** e non chiedere il token in chat. Se manca, di' all'agente di copiarlo da 1Password e salvarlo con il comando del README del plugin (passo 4 del setup).
   - Esito: una riga `OK` per messaggio. Lo script si ferma al primo errore e stampa la risposta di Slack (`not_in_channel` = invitare il bot nel canale; `channel_not_found` = mettere l'ID del canale in `SLACK_CHANNEL`; `invalid_auth` = token scaduto o revocato: avvisa il responsabile del supporto, che lo ruota e aggiorna 1Password; poi l'agente risalva il file).
   - **Non rieseguire lo script dopo un successo**: non è idempotente e duplica i messaggi.
-  - Dopo la pubblicazione imposta Category `feature_requests`.
+  - Dopo la pubblicazione imposta Category `feature_requests` sui ticket Smartpms; su quelli degli altri prodotti, alla chiusura, Resolution Cause `feature_request_dev`.
 
 ## Errori del virtual agent nel foglio Pluno
 

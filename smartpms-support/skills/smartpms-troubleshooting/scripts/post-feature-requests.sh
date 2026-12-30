@@ -5,6 +5,7 @@
 # Uso:
 #   post-feature-requests.sh --ticket 126140 --org "Nome organizzazione (struttura)" \
 #     --assignee nome.cognome@smartpricing.it --customer cliente@example.com \
+#     [--product Smartpms|Smartpricing|SmartChat|Smartconnect] \
 #     "Prima descrizione" ["Seconda descrizione" ...]
 #
 # Ogni descrizione diventa un messaggio separato (una FR per richiesta), preceduto dall'intestazione del template.
@@ -14,13 +15,14 @@
 
 set -euo pipefail
 
-TICKET="" ORG="" ASSIGNEE="" CUSTOMER=""
+TICKET="" ORG="" ASSIGNEE="" CUSTOMER="" PRODUCT="Smartpms"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --ticket)   TICKET="$2"; shift 2 ;;
     --org)      ORG="$2"; shift 2 ;;
     --assignee) ASSIGNEE="$2"; shift 2 ;;
     --customer) CUSTOMER="$2"; shift 2 ;;
+    --product)  PRODUCT="$2"; shift 2 ;;
     --) shift; break ;;
     -*) echo "ERRORE: opzione sconosciuta $1" >&2; exit 1 ;;
     *) break ;;
@@ -28,6 +30,10 @@ while [[ $# -gt 0 ]]; do
 done
 
 : "${TICKET:?Manca --ticket}"; : "${ORG:?Manca --org}"; : "${ASSIGNEE:?Manca --assignee}"; : "${CUSTOMER:?Manca --customer}"
+case "$PRODUCT" in
+  Smartpms|Smartpricing|SmartChat|Smartconnect) ;;
+  *) echo "ERRORE: --product deve essere Smartpms, Smartpricing, SmartChat o Smartconnect (ricevuto: $PRODUCT)" >&2; exit 1 ;;
+esac
 if [[ $# -eq 0 ]]; then
   echo "ERRORE: serve almeno una descrizione" >&2
   exit 1
@@ -48,7 +54,7 @@ fi
 : "${SLACK_BOT_TOKEN:?Imposta SLACK_BOT_TOKEN o crea $ENV_FILE}"
 CHANNEL="${SLACK_CHANNEL:-sall-feature-requests-zendesk}"
 
-HEADER="Product: Smartpms
+HEADER="Product: ${PRODUCT}
 Ticket: ${TICKET}
 Organization: ${ORG}
 Assignee email: ${ASSIGNEE}

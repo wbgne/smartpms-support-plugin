@@ -48,7 +48,8 @@ Un caso già gestito da una procedura L1 non si scala per completezza, anche se 
 | Report o estrazione su misura | `cliente-chiede-report-estrazione-su-misura` |
 | Formazione dedicata o chiamata di verifica | `formazione-dedicata-chiamata-verifica` |
 | Il problema nasce da un'impostazione del cliente | `correzioni-configurazione-le-fa-il-cliente` |
-| Feature request su Slack | `feature-request-slack-da-ticket` |
+| Feature request su Slack (tutti i prodotti) | `feature-request-slack-da-ticket` |
+| Chiusura di un ticket di Tech Support: quale Resolution Cause scegliere | `resolution-cause-chiudere-ticket-tech-support` |
 | Errore di Davide (Pluno) | `errore-agente-ai-davide-foglio-pluno` |
 | PEC da helium@pec.it, chat ferme sull'agente AI, allegati con dati di carte | `ticket-zendesk-particolari-pec-helium-chat-agente-ai-dati-carte` |
 | Avvisi alla redazione di Docs (Alessandro e Tech Support) | `avvisare-redazione-docs-ticket-vista-payload-changes` |
